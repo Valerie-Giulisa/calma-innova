@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calma Innova - Prototipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#f7f1eb;color:#5b4b4b}
+header{background:linear-gradient(135deg,#efd8cf,#f7cfdc);color:#fff;padding:35px;text-align:center}
+header h1{font-size:2.5rem}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#fff;padding:15px;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0}
+nav button{border:none;background:#d9a6b3;color:#fff;padding:10px 18px;border-radius:25px;cursor:pointer}
+.page{display:none;padding:35px;max-width:1000px;margin:auto}
+.page.active{display:block}
+.card{background:#fffdfb;border-radius:18px;padding:25px;margin:20px 0;box-shadow:0 8px 25px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.emotion{padding:18px;text-align:center;border:2px solid #edd7de;border-radius:15px;cursor:pointer;font-size:1.2rem}
+.emotion:hover{background:#f9e6ec}
+textarea,input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-top:10px}
+.primary{margin-top:15px;background:#c98fa2;color:#fff;border:none;padding:12px 20px;border-radius:10px;cursor:pointer}
+.circle{width:140px;height:140px;border-radius:50%;background:#e8c7cf;margin:30px auto;animation:breathe 6s infinite}
+@keyframes breathe{
+0%,100%{transform:scale(.8)}
+50%{transform:scale(1.25)}
+}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+footer{text-align:center;padding:30px;color:#666}
+.small{font-size:.95rem;color:#555}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💙 Calma Innova</h1>
+<p>Plataforma digital de apoyo emocional para estudiantes de secundaria</p>
+</header>
+
+<nav>
+<button onclick="show('inicio')">Inicio</button>
+<button onclick="show('login')">Ingreso</button>
+<button onclick="show('check')">Check-in</button>
+<button onclick="show('respira')">Respiración</button>
+<button onclick="show('diario')">Diario</button>
+<button onclick="show('tcc')">TCC</button>
+<button onclick="show('bullying')">Bullying</button>
+<button onclick="show('protocolo')">Protocolo</button>
+<button onclick="show('psicologo')">Psicólogo</button>
+</nav>
+
+<section id="inicio" class="page active">
+<div class="card">
+<h2>¿Qué es Calma Innova?</h2>
+<br>
+<p>Calma Innova es una propuesta de plataforma digital que brinda apoyo emocional a estudiantes de secundaria mediante herramientas de bienestar, autorregistro emocional y orientación psicológica.</p>
+<br>
+<p class="small"><b>Importante:</b> La plataforma no reemplaza la atención psicológica profesional. Su objetivo es complementar el acompañamiento brindado por la institución educativa.</p>
+</div>
+
+<div class="grid">
+<div class="card">😊 Check-in emocional diario</div>
+<div class="card">📖 Diario emocional</div>
+<div class="card">🌿 Respiración guiada</div>
+<div class="card">🧠 Técnicas TCC</div>
+<div class="card">🤝 Apoyo frente al bullying</div>
+<div class="card">👩‍⚕️ Panel del psicólogo</div>
+</div>
+</section>
+
+<section id="login" class="page">
+<div class="card">
+<h2>Ingreso con código institucional</h2>
+<input placeholder="Ejemplo: EST-024">
+<button class="primary" onclick="show('check')">Ingresar</button>
+<p class="small">Tu identidad permanece protegida mediante un código institucional.</p>
+</div>
+</section>
+
+<section id="check" class="page">
+<div class="card">
+<h2>¿Cómo te sientes hoy?</h2>
+<div class="grid">
+<div class="emotion">😀 Muy bien</div>
+<div class="emotion">🙂 Bien</div>
+<div class="emotion">😐 Regular</div>
+<div class="emotion">😟 Triste</div>
+<div class="emotion">😢 Muy mal</div>
+</div>
+<button class="primary" onclick="show('respira')">Continuar</button>
+</div>
+</section>
+
+<section id="respira" class="page">
+<div class="card">
+<h2>Respiración guiada</h2>
+<div class="circle"></div>
+<p style="text-align:center;font-size:22px;">Inhala... Exhala...</p>
+</div>
+</section>
+
+<section id="diario" class="page">
+<div class="card">
+<h2>Diario emocional</h2>
+<textarea rows="7" placeholder="Hoy me sentí..."></textarea>
+<button class="primary">Guardar</button>
+</div>
+</section>
+
+<section id="tcc" class="page">
+<div class="card">
+<h2>Técnica Cognitivo-Conductual</h2>
+<p><b>Pensamiento:</b> "No soy capaz de hacerlo."</p><br>
+<p><b>Reflexiona:</b></p>
+<ul>
+<li>¿Tengo pruebas de que siempre sucede?</li>
+<li>¿Qué le diría a un amigo en mi situación?</li>
+<li>¿Existe otra forma de interpretar lo ocurrido?</li>
+</ul>
+<br>
+<p><b>Nuevo pensamiento:</b> "Puedo mejorar paso a paso y pedir ayuda cuando la necesite."</p>
+</div>
+</section>
+
+<section id="bullying" class="page">
+<div class="card">
+<h2>Módulo de apoyo frente al bullying</h2>
+<p>Selecciona la situación que deseas reportar:</p><br>
+<label><input type="checkbox"> Burlas</label><br>
+<label><input type="checkbox"> Exclusión</label><br>
+<label><input type="checkbox"> Amenazas</label><br>
+<label><input type="checkbox"> Agresión física</label><br>
+<label><input type="checkbox"> Otra situación</label><br><br>
+<button class="primary">Solicitar apoyo</button>
+</div>
+</section>
+
+<section id="protocolo" class="page">
+<div class="card">
+<h2>Protocolo institucional</h2>
+<p>Hemos detectado que podrías beneficiarte de apoyo adicional.</p><br>
+<p><b>¿Aceptas recibir ayuda del psicólogo escolar?</b></p><br>
+<button class="primary">Sí, acepto</button>
+<button class="primary" style="background:#b98fa7">Prefiero continuar por ahora</button>
+<br><br>
+<p class="small">Si el riesgo fuera muy alto, únicamente el psicólogo escolar autorizado podría identificar el código institucional para activar el protocolo de protección establecido por la institución educativa.</p>
+</div>
+</section>
+
+<section id="psicologo" class="page">
+<div class="card">
+<h2>Panel del Psicólogo</h2>
+<table>
+<tr><th>Código</th><th>Estado</th><th>Prioridad</th></tr>
+<tr><td>EST-012</td><td>Bien</td><td>Baja</td></tr>
+<tr><td>EST-021</td><td>Triste</td><td>Media</td></tr>
+<tr><td>EST-035</td><td>Muy mal</td><td>Alta</td></tr>
+</table>
+<br>
+<p class="small">Solo el psicólogo escolar autorizado tiene acceso a esta información.</p>
+</div>
+</section>
+
+<footer>
+Prototipo visual • Calma Innova • Proyecto escolar de emprendimiento
+</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
